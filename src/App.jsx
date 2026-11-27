@@ -10,7 +10,6 @@ import {
   Code,
   Compass,
   Database,
-  EnvelopeSimple,
   FilePdf,
   Gauge,
   GraduationCap,
@@ -19,7 +18,6 @@ import {
   Pause,
   Play,
   Sparkle,
-  WechatLogo,
 } from "@phosphor-icons/react";
 
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
@@ -30,7 +28,7 @@ const chapters = [
   { id: "programme", short: "B1", title: "Programme Courses" },
   { id: "course-plan", short: "B2", title: "My Course Map" },
   { id: "experience", short: "C", title: "Comprehensive Experience" },
-  { id: "contact", short: "D", title: "Contact" },
+  { id: "closing", short: "D", title: "Closing Note" },
 ];
 
 const experiencePhotos = Array.from({ length: 17 }, (_, index) => {
@@ -533,7 +531,7 @@ function Hero() {
         {chapters.slice(1).map((chapter, index) => (
           <button key={chapter.id} type="button" onClick={() => scrollToChapter(chapter.id)}>
             <span>{chapter.short} / {chapter.title}</span>
-            <small>{["22.5431°N", "113.957°E", "22.69°N", "114.06°E", "KEEP IN TOUCH"][index]}</small>
+            <small>{["22.5431°N", "113.957°E", "22.69°N", "114.06°E", "TO BE CONTINUED"][index]}</small>
           </button>
         ))}
         <button className="scroll-cue" type="button" onClick={() => scrollToChapter("about")}>
@@ -1122,64 +1120,33 @@ function Experience() {
   );
 }
 
-function Contact() {
+function ClosingChapter() {
   return (
-    <section className="chapter contact" id="contact" data-chapter="5">
+    <section className="chapter closing-chapter" id="closing" data-chapter="5">
       <div className="section-grid">
-        <Reveal className="contact-heading">
+        <Reveal className="closing-heading">
           <div>
-            <p className="eyebrow">D / 联系方式 · CONTACT FIELD NOTE</p>
-            <h2>联系方式</h2>
+            <p className="eyebrow">D / 尾声 · CLOSING FIELD NOTE</p>
+            <h2>写在最后</h2>
           </div>
-          <div className="contact-stamp" aria-label="保持联系坐标章">
+          <div className="closing-stamp" aria-label="未完待续坐标章">
             <span>FIELD NOTE · 04</span>
-            <strong>KEEP IN TOUCH</strong>
+            <strong>TO BE CONTINUED</strong>
             <small>深圳 · 22°32′N / 114°03′E</small>
           </div>
         </Reveal>
 
-        <Reveal className="contact-details" delay={0.08}>
-          <a className="contact-row" href="mailto:canweiliu@link.cuhk.edu.cn">
-            <span className="contact-label">
-              <EnvelopeSimple size={27} weight="duotone" aria-hidden="true" />
-              <small>EMAIL</small>
-            </span>
-            <strong>canweiliu@link.cuhk.edu.cn</strong>
-            <ArrowRight size={22} weight="bold" aria-hidden="true" />
-          </a>
-          <div className="contact-row">
-            <span className="contact-label">
-              <WechatLogo size={27} weight="duotone" aria-hidden="true" />
-              <small>WECHAT</small>
-            </span>
-            <strong>Asahhi_Liu</strong>
-            <span className="contact-row-note">扫码添加好友</span>
-          </div>
-        </Reveal>
-
-        <Reveal className="wechat-card" delay={0.12} y={16}>
-          <div className="wechat-card-meta">
-            <span>WECHAT CONTACT</span>
-            <strong>Asahi</strong>
-          </div>
-          <img
-            src={assetUrl("assets/wechat-qr.jpg")}
-            alt="Asahi 的微信联系二维码"
-            loading="lazy"
-            decoding="async"
-          />
-          <small>使用微信扫描二维码，添加我为好友</small>
-        </Reveal>
-
-        <Reveal className="contact-closing" delay={0.16}>
+        <Reveal className="closing-message" delay={0.1} y={16}>
+          <span className="closing-index">04 / FIELD NOTES</span>
           <Sparkle size={27} weight="fill" aria-hidden="true" />
           <blockquote>新的故事会在秋风中慢慢开始</blockquote>
+          <p>愿这份路线图给你一点方向，也留下一些属于自己的空白。</p>
           <button className="text-action" type="button" onClick={() => scrollToChapter("intro")}>
             回到开场 <ArrowRight size={18} />
           </button>
         </Reveal>
 
-        <footer className="site-footer contact-footer">
+        <footer className="site-footer closing-footer">
           <span>© 2026 Asahi · AA</span>
           <span>Based On Personal Experience</span>
           <span>Designed for Freshers.</span>
@@ -1263,7 +1230,7 @@ export function App() {
         <Programme />
         <PersonalCoursePlan onOpenCourseGuide={openCourseGuide} />
         <Experience />
-        <Contact />
+        <ClosingChapter />
       </main>
       <ChapterRail activeIndex={activeIndex} />
     </div>

@@ -1543,6 +1543,119 @@ a.contact-row:hover {
   font-weight: 600;
 }
 
+.closing-chapter .section-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  row-gap: clamp(28px, 4.5vh, 56px);
+  padding-top: clamp(42px, 6vh, 72px);
+  padding-bottom: clamp(28px, 4vh, 46px);
+}
+
+.closing-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 44px;
+  padding-bottom: clamp(18px, 2.4vh, 28px);
+  border-bottom: 1px solid var(--purple);
+}
+
+.closing-heading h2 {
+  margin: 0;
+  color: var(--purple-dark);
+  font-size: clamp(62px, 7vw, 108px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.065em;
+}
+
+.closing-stamp {
+  min-width: 258px;
+  display: grid;
+  gap: 4px;
+  padding: 16px 20px;
+  border: 2px solid var(--red);
+  color: var(--red);
+  background: rgba(245, 241, 232, 0.76);
+  transform: rotate(-1.2deg);
+}
+
+.closing-stamp span,
+.closing-stamp strong {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.11em;
+}
+
+.closing-stamp span {
+  font-size: 13px;
+}
+
+.closing-stamp strong {
+  font-size: 27px;
+  font-weight: 400;
+}
+
+.closing-stamp small {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.closing-message {
+  align-self: center;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px 28px;
+  padding: clamp(30px, 5vh, 58px) clamp(28px, 4vw, 64px);
+  border: 1px solid rgba(75, 33, 122, 0.28);
+  color: var(--purple);
+  background: var(--yellow);
+  box-shadow: 14px 14px 0 rgba(75, 33, 122, 0.08);
+  transform: rotate(-0.25deg);
+}
+
+.closing-index {
+  grid-column: 1 / -1;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+}
+
+.closing-message > svg {
+  grid-row: 2 / 4;
+  align-self: start;
+  margin-top: 8px;
+}
+
+.closing-message blockquote {
+  margin: 0;
+  color: var(--purple-dark);
+  font-family: Georgia, "Noto Sans SC", serif;
+  font-size: clamp(28px, 3.2vw, 50px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.closing-message p {
+  margin: 0;
+  color: #514b4a;
+  font-size: clamp(14px, 1.15vw, 18px);
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.closing-message .text-action {
+  grid-column: 3;
+  grid-row: 2 / 4;
+}
+
+.closing-footer {
+  padding-top: 0;
+  color: #514b4a;
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .chapter-rail {
   position: fixed;
   z-index: 30;
@@ -2481,7 +2594,8 @@ html.course-guide-mode {
   .programme .section-grid,
   .course-plan .section-grid,
   .experience .section-grid,
-  .contact .section-grid {
+  .contact .section-grid,
+  .closing-chapter .section-grid {
     display: block;
   }
 
@@ -2679,6 +2793,44 @@ html.course-guide-mode {
   }
 
   .contact-footer {
+    margin-top: 28px;
+  }
+
+  .closing-heading {
+    display: block;
+  }
+
+  .closing-heading h2 {
+    font-size: clamp(56px, 17vw, 84px);
+  }
+
+  .closing-stamp {
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+    margin-top: 28px;
+  }
+
+  .closing-message {
+    grid-template-columns: 1fr;
+    margin-top: 48px;
+    transform: none;
+  }
+
+  .closing-index,
+  .closing-message > svg,
+  .closing-message blockquote,
+  .closing-message p,
+  .closing-message .text-action {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .closing-message blockquote {
+    font-size: 28px;
+  }
+
+  .closing-footer {
     margin-top: 28px;
   }
 
@@ -2950,6 +3102,34 @@ html.course-guide-mode {
 
   .contact-closing blockquote {
     font-size: 20px;
+  }
+
+  .closing-chapter .section-grid {
+    row-gap: 16px;
+    padding-top: 18px;
+    padding-bottom: 16px;
+  }
+
+  .closing-heading {
+    padding-bottom: 12px;
+  }
+
+  .closing-heading h2 {
+    font-size: 54px;
+  }
+
+  .closing-stamp {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .closing-message {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+
+  .closing-message blockquote {
+    font-size: 32px;
   }
 }
 
@@ -3320,6 +3500,39 @@ html.course-guide-mode {
 
   .contact-closing {
     grid-template-columns: auto minmax(0, 1fr) !important;
+  }
+
+  .closing-chapter .section-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto 1fr auto !important;
+    row-gap: 28px !important;
+  }
+
+  .closing-heading {
+    display: flex !important;
+  }
+
+  .closing-stamp {
+    width: auto !important;
+    max-width: none !important;
+    min-width: 258px !important;
+    margin-top: 0 !important;
+  }
+
+  .closing-message {
+    grid-template-columns: auto minmax(0, 1fr) auto !important;
+    margin-top: 0 !important;
+    transform: rotate(-0.25deg) !important;
+  }
+
+  .closing-message .text-action {
+    display: none !important;
+  }
+
+  .closing-footer {
+    flex-direction: row !important;
+    align-items: center !important;
+    margin-top: 0 !important;
   }
 
   .course-guide-hero {
